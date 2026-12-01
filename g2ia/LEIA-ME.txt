@@ -1,0 +1,46 @@
+O CEMITÉRIO DAS IDEIAS
+DSG1957, Design e Inteligência Artificial, PUC-Rio
+
+COMO ABRIR
+Dê um clique duplo em index.html. Abre em qualquer navegador atual
+(Chrome, Firefox, Safari, Edge), sem internet, sem servidor, sem login
+e sem instalar nada. Também está publicada em lope.design/g2ia/.
+
+O QUE TEM NA PASTA
+index.html       as telas da peça
+style.css        o visual
+jogo.js          a lógica do jogo e da revelação
+data/ideias.js   o banco de ideias (5 ideias-base com 12 variações cada, e 6 raras)
+data/grupo.js    como cada integrante do grupo jogou
+
+O QUE É REAL E O QUE É SIMULADO
+Simulado: nenhuma IA roda na peça. As ideias da mesa foram escritas antes,
+imitando o que um assistente de IA costuma propor para o briefing. Cada uma
+das 5 ideias-base aparece em 12 versões com palavras, formato, tom e canal
+diferentes, mas a mesma ideia central. O sorteio dos cards novos é aleatório,
+com regras fixas (ver abaixo).
+
+Real: as 6 ideias raras são escritas à mão pelo grupo. Os dados da tela
+"Como o grupo jogou" vêm de partidas reais dos integrantes. Os fatos citados
+vêm dos estudos listados na tela de fontes, com link.
+
+REGRAS DE SORTEIO
+- A mesa começa com 8 cards: uma ideia de cada base, mais 2 ou 3 de bases
+  sorteadas, e no máximo 1 rara (50% de chance).
+- Cada Guardar ou Enterrar traz 1 ou 2 cards novos, em posições aleatórias.
+  Cada card novo tem 7% de chance de ser rara. Nos outros casos, 60% das vezes
+  ele vem da mesma base da última ideia que você guardou ou ramificou.
+- Ramificar traz 3 filhos do card. Cada filho tem 8% de chance de ser rara;
+  senão vem das variações daquele card ou da mesma base.
+- O botão Terminar aparece com 12 ações. Com 25, a peça termina sozinha.
+
+PRIVACIDADE
+A peça não guarda nada de quem joga: sem cookies, sem localStorage, sem
+analytics, sem envio de dados. Tudo fica na memória da aba e some ao fechar.
+Os únicos links externos são as fontes, e só abrem se você clicar.
+
+PARA O GRUPO, ANTES DE ENTREGAR
+1. Em data/ideias.js, troque RARA_1 a RARA_6 por ideias escritas por vocês,
+   sem IA. Apague os colchetes e o rótulo RARA_n.
+2. Em data/grupo.js, troque NOME_n, GUARDADAS_n, BASES_n, RARAS_n e FRASE_n
+   pelos resultados de cada um.

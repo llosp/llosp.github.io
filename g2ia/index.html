@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>O cemitério das ideias</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TELA INICIAL -->
+<section id="tela-inicio" class="tela tela-inicio" aria-labelledby="titulo-inicio">
+  <div class="inicio-miolo">
+    <h1 id="titulo-inicio" tabindex="-1">O cemitério<br>das ideias</h1>
+
+    <p class="pergunta-inicio">Quando a IA me dá ideias sem fim, quantas das minhas escolhas são minhas?</p>
+
+    <dl class="ficha">
+      <div><dt>Para quem</dt><dd>Estudantes de design da PUC-Rio que ainda estão escolhendo em qual área vão trabalhar.</dd></div>
+      <div><dt>O briefing</dt><dd class="briefing">“Crie uma campanha para convencer estudantes de que o futuro do trabalho vale a pena.”</dd></div>
+      <div><dt>O que fazer</dt><dd>Ideias vão chegar à mesa sem parar. Guarde as que você levaria adiante, enterre as que não servem e ramifique as que merecem mais versões.</dd></div>
+    </dl>
+
+    <div class="inicio-acoes">
+      <button type="button" id="btn-comecar" class="btn btn-forte">Começar</button>
+      <button type="button" class="btn btn-leve" data-ir="fontes">Fontes</button>
+    </div>
+  </div>
+  <div class="terra" aria-hidden="true"></div>
+</section>
+
+<!-- O JOGO -->
+<section id="tela-jogo" class="tela tela-jogo" aria-labelledby="titulo-jogo" hidden>
+  <header class="barra">
+    <h2 id="titulo-jogo" class="barra-briefing" tabindex="-1">Crie uma campanha para convencer estudantes de que o futuro do trabalho vale a pena.</h2>
+    <p class="contador" id="contador" aria-live="polite">0 ações</p>
+    <button type="button" id="btn-terminar" class="btn btn-leve" hidden>Terminar</button>
+  </header>
+
+  <div class="mesa">
+    <div class="mesa-cards" id="mesa" aria-label="Mesa de ideias" role="region" tabindex="-1"></div>
+  </div>
+
+  <aside class="guardadas" id="zona-guardadas" aria-labelledby="titulo-guardadas">
+    <h3 id="titulo-guardadas">Guardadas <span id="n-guardadas">0</span></h3>
+    <ol id="lista-guardadas" class="lista-guardadas"></ol>
+    <p class="vazio" id="vazio-guardadas">Nada guardado ainda.</p>
+  </aside>
+
+  <footer class="cemiterio" id="zona-cemiterio" aria-labelledby="titulo-cemiterio">
+    <h3 id="titulo-cemiterio">Cemitério <span id="n-enterradas">0</span></h3>
+    <ol id="lista-lapides" class="lista-lapides"></ol>
+  </footer>
+
+  <p class="sr-only" id="anuncio" aria-live="polite"></p>
+</section>
+
+<!-- A REVELAÇÃO -->
+<section id="tela-revelacao" class="tela tela-revelacao" aria-labelledby="titulo-revelacao" hidden>
+  <div class="rev-bloco rev-guardadas">
+    <p class="rev-fim" id="rev-fim"></p>
+    <h2 id="titulo-revelacao" tabindex="-1"></h2>
+    <div class="rev-mesa" id="rev-mesa"></div>
+  </div>
+
+  <div class="rev-bloco rev-cova" id="rev-cova">
+    <h2>Estas eram as ideias diferentes. Foram escritas por pessoas.</h2>
+    <p class="rev-sub" id="rev-cova-sub"></p>
+    <ol class="rev-raras" id="rev-raras"></ol>
+    <p class="rev-reconhece" id="rev-reconhece" hidden></p>
+  </div>
+
+  <div class="rev-bloco rev-fato">
+    <p class="fato-grande">Num experimento com <strong>293 escritores</strong>, quem recebeu ideias de IA escreveu histórias avaliadas como mais criativas e mais bem escritas. Mas as histórias desse grupo ficaram mais parecidas entre si.</p>
+    <p class="fonte">Fonte: Doshi &amp; Hauser, “Generative AI enhances individual creativity but reduces the collective diversity of novel content”, <cite>Science Advances</cite>, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532" target="_blank" rel="noopener noreferrer">pmc.ncbi.nlm.nih.gov/articles/PMC11244532</a></p>
+  </div>
+
+  <div class="rev-bloco rev-grupo">
+    <h2>Como o grupo jogou</h2>
+    <div class="tabela-rolagem">
+      <table class="tabela-grupo">
+        <thead>
+          <tr><th scope="col">Quem</th><th scope="col">Guardou</th><th scope="col">De quantas bases</th><th scope="col">Raras salvas</th><th scope="col">Depois de jogar</th></tr>
+        </thead>
+        <tbody id="corpo-grupo"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rev-bloco rev-pergunta">
+    <p class="pergunta-final">Das ideias que você guardou, quantas você defenderia sem a IA ao lado?</p>
+    <div class="rev-botoes">
+      <button type="button" id="btn-denovo" class="btn btn-forte">Jogar de novo</button>
+      <button type="button" class="btn btn-leve" data-ir="fontes">Ver as fontes</button>
+    </div>
+  </div>
+</section>
+
+<!-- FONTES -->
+<section id="tela-fontes" class="tela tela-fontes" aria-labelledby="titulo-fontes" hidden>
+  <div class="fontes-miolo">
+    <h2 id="titulo-fontes" tabindex="-1">Fontes</h2>
+
+    <article class="fonte-item">
+      <p>Num experimento com 293 escritores, quem recebeu ideias de IA escreveu histórias avaliadas como mais criativas e mais bem escritas, mas as histórias desse grupo ficaram mais parecidas entre si.</p>
+      <p class="fonte">Doshi, A. R. &amp; Hauser, O. P. “Generative AI enhances individual creativity but reduces the collective diversity of novel content.” <cite>Science Advances</cite>, 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11244532" target="_blank" rel="noopener noreferrer">pmc.ncbi.nlm.nih.gov/articles/PMC11244532</a></p>
+    </article>
+
+    <article class="fonte-item">
+      <p>Acompanhando 31.076 criadores numa plataforma de arte por 27 meses, quem passou a usar IA produziu mais, mas a taxa de trabalhos realmente novos caiu, num efeito de diluição rumo à média.</p>
+      <p class="fonte">Zhou, Lee &amp; Gu. <cite>Science Advances</cite>, 2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12407059" target="_blank" rel="noopener noreferrer">pmc.ncbi.nlm.nih.gov/articles/PMC12407059</a></p>
+    </article>
+
+    <article class="fonte-item">
+      <p>Segundo o SteamDB, 19.008 jogos foram lançados no Steam em 2025, e quase metade tem menos de 10 reviews.</p>
+      <p class="fonte">GamingOnLinux, dezembro de 2025, com dados do SteamDB. <a href="https://www.gamingonlinux.com/2025/12/over-19000-games-have-released-on-steam-in-2025-with-nearly-half-seeing-fewer-than-10-reviews" target="_blank" rel="noopener noreferrer">gamingonlinux.com</a></p>
+    </article>
+
+    <article class="fonte-item fonte-nota">
+      <p>Sobre a peça: nenhuma IA roda aqui. As ideias da mesa foram escritas antes, simulando o que um assistente de IA costuma propor para esse briefing. As ideias raras foram escritas à mão pelo grupo. A peça não guarda nada de quem joga.</p>
+      <p>DSG1957, Design e Inteligência Artificial, PUC-Rio.</p>
+    </article>
+
+    <div class="rev-botoes">
+      <button type="button" id="btn-voltar-fontes" class="btn btn-leve">Voltar</button>
+      <button type="button" class="btn btn-forte" data-jogar>Jogar</button>
+    </div>
+  </div>
+</section>
+
+<script src="data/ideias.js"></script>
+<script src="data/grupo.js"></script>
+<script src="jogo.js"></script>
+</body>
+</html>

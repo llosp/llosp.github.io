@@ -11,18 +11,20 @@ index.html       as telas da peça
 style.css        o visual
 jogo.js          a lógica do jogo e da revelação
 data/ideias.js   o banco de ideias (5 ideias-base com 12 variações cada, e 6 raras)
-data/grupo.js    como cada integrante do grupo jogou
 
 O QUE É REAL E O QUE É SIMULADO
-Simulado: nenhuma IA roda na peça. As ideias da mesa foram escritas antes,
-imitando o que um assistente de IA costuma propor para o briefing. Cada uma
-das 5 ideias-base aparece em 12 versões com palavras, formato, tom e canal
-diferentes, mas a mesma ideia central. O sorteio dos cards novos é aleatório,
-com regras fixas (ver abaixo).
+Simulado: nenhuma IA roda na peça. As ideias-base da mesa foram escritas
+antes, com apoio de IA, imitando o que um assistente costuma propor para o
+briefing. Cada uma das 5 ideias-base aparece em 12 versões com palavras,
+formato, tom e canal diferentes, mas a mesma ideia central. O sorteio dos
+cards novos é aleatório, com regras fixas (ver abaixo).
 
-Real: as 6 ideias raras são escritas à mão pelo grupo. Os dados da tela
-"Como o grupo jogou" vêm de partidas reais dos integrantes. Os fatos citados
-vêm dos estudos listados na tela de fontes, com link.
+Real: as 6 ideias raras são projetos que existem de verdade, de pessoas de
+jogos, design gráfico e UX. O texto de cada uma foi traduzido e resumido
+para caber num card. Durante o jogo elas aparecem sem crédito e sem nenhum
+destaque visual. Na revelação e na tela de fontes aparecem com área, obra,
+autor, ano e link para a fonte. Os fatos citados vêm dos estudos listados
+na tela de fontes, também com link.
 
 REGRAS DE SORTEIO
 - A mesa começa com 8 cards: uma ideia de cada base, mais 2 ou 3 de bases
@@ -37,10 +39,5 @@ REGRAS DE SORTEIO
 PRIVACIDADE
 A peça não guarda nada de quem joga: sem cookies, sem localStorage, sem
 analytics, sem envio de dados. Tudo fica na memória da aba e some ao fechar.
-Os únicos links externos são as fontes, e só abrem se você clicar.
-
-PARA O GRUPO, ANTES DE ENTREGAR
-1. Em data/ideias.js, troque RARA_1 a RARA_6 por ideias escritas por vocês,
-   sem IA. Apague os colchetes e o rótulo RARA_n.
-2. Em data/grupo.js, troque NOME_n, GUARDADAS_n, BASES_n, RARAS_n e FRASE_n
-   pelos resultados de cada um.
+Os únicos links externos são as fontes e os créditos das raras, e só abrem
+se você clicar.

@@ -1,7 +1,7 @@
 /*
   O cemitério das ideias. Lógica do jogo.
   JavaScript puro, sem módulos, sem rede, sem armazenamento.
-  Depende de BASES e IDEIAS (data/ideias.js) e GRUPO (data/grupo.js).
+  Depende de BASES e IDEIAS (data/ideias.js).
 */
 (function () {
   "use strict";
@@ -407,7 +407,7 @@
     } else {
       titulo = "Você guardou " + plural(g.length, "ideia", "ideias") + ". " +
         (g.length === 1 ? "Ela vem de " : "Elas vêm de ") + plural(nBases, "ideia‑base", "ideias‑base") +
-        (rarasGuardadas.length ? ", mais " + plural(rarasGuardadas.length, "escrita", "escritas") + " à mão." : ".");
+        (rarasGuardadas.length ? ", mais " + plural(rarasGuardadas.length, "projeto real", "projetos reais") + "." : ".");
     }
     $("titulo-revelacao").textContent = titulo;
 
@@ -443,7 +443,6 @@
     mesa.appendChild(pilha);
 
     montarCova(rarasGuardadas);
-    montarGrupo(g.length, nBases, rarasGuardadas.length);
   }
 
   /* FLIP: guarda onde cada card estava, reorganiza em grupos e anima a diferença. */
@@ -468,7 +467,7 @@
       var g = document.createElement("section");
       g.className = "rev-base";
       var h = document.createElement("h3");
-      var nome = chave === "rara" ? "Escritas por pessoas" : BASES[chave].nome;
+      var nome = chave === "rara" ? "Projetos reais" : BASES[chave].nome;
       h.innerHTML = "";
       var marca = document.createElement("span");
       marca.className = "rev-marca";
@@ -520,7 +519,7 @@
       else { status = "Nem chegou à mesa."; nuncaVistas++; li.className = "nunca"; }
       var t = document.createElement("p"); t.className = "rara-texto"; t.textContent = c.texto;
       var s = document.createElement("p"); s.className = "rara-status"; s.textContent = status;
-      li.appendChild(t); li.appendChild(s);
+      li.appendChild(t); li.appendChild(credito(c)); li.appendChild(s);
       ol.appendChild(li);
     });
 
@@ -541,26 +540,35 @@
     }
   }
 
-  function montarGrupo(nGuardadas, nBases, nRaras) {
-    var corpo = $("corpo-grupo");
-    corpo.innerHTML = "";
-    var linhas = [{ nome: "Você", guardadas: nGuardadas, bases: nBases, raras: nRaras, frase: "", voce: true }].concat(GRUPO);
-    linhas.forEach(function (p) {
-      var tr = document.createElement("tr");
-      if (p.voce) tr.className = "linha-voce";
-      var th = document.createElement("th");
-      th.scope = "row";
-      th.textContent = p.nome;
-      tr.appendChild(th);
-      [p.guardadas, p.bases, p.raras, p.frase].forEach(function (v, i) {
-        var td = document.createElement("td");
-        td.textContent = v;
-        if (i === 3) td.className = "frase";
-        tr.appendChild(td);
-      });
-      corpo.appendChild(tr);
+  /* Crédito de uma rara: área, obra, autor, ano, com link para a fonte. */
+  function credito(c) {
+    var p = document.createElement("p");
+    p.className = "credito";
+    p.appendChild(document.createTextNode(c.area + ". "));
+    var a = document.createElement("a");
+    a.href = c.fonte;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    var obra = document.createElement("cite");
+    obra.textContent = c.obra;
+    a.appendChild(obra);
+    p.appendChild(a);
+    p.appendChild(document.createTextNode(", " + c.autor + ", " + c.ano + "."));
+    return p;
+  }
+
+  function montarCreditos() {
+    var ol = $("lista-creditos");
+    IDEIAS.filter(function (c) { return c.rara; }).forEach(function (c) {
+      var li = document.createElement("li");
+      var t = document.createElement("p");
+      t.textContent = c.texto;
+      li.appendChild(t);
+      li.appendChild(credito(c));
+      ol.appendChild(li);
     });
   }
+  montarCreditos();
 
   /* ---------- navegação ---------- */
   $("btn-comecar").addEventListener("click", comecar);

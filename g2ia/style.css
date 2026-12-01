@@ -303,6 +303,8 @@ a { color: inherit; text-underline-offset: 3px; }
   box-shadow: inset -6px -4px 0 rgba(0,0,0,.1), 0 8px 0 -2px #1a1511;
 }
 .rara-texto { font-family: var(--serifa); font-size: 17px; line-height: 1.35; margin: 0 0 14px; }
+.credito { font-size: 12.5px; line-height: 1.35; margin: 0 0 12px; color: #4a443c; }
+.credito a { color: inherit; }
 .rara-status { font-size: 13px; margin: 0; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.25); }
 .rev-raras li.salva { background: linear-gradient(180deg, #eee9dd, #cfc8b8); }
 .rev-raras li.nunca { opacity: .78; }
@@ -317,18 +319,6 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 .fato-grande strong { font-weight: 400; background: linear-gradient(transparent 62%, #e4c766 62%); }
 .fonte { font-size: 14px; color: var(--tinta-suave); max-width: 52em; margin: 0; overflow-wrap: anywhere; }
-
-.rev-grupo h2, .rev-grupo > h2 { font-size: 32px; margin-bottom: 20px; }
-.rev-grupo { border-top: 1px solid rgba(29,26,23,.2); }
-.tabela-rolagem { overflow-x: auto; }
-.tabela-grupo { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; }
-.tabela-grupo th, .tabela-grupo td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid rgba(29,26,23,.15); vertical-align: top; }
-.tabela-grupo thead th { font-family: var(--serifa); font-weight: 400; color: var(--tinta-suave); font-size: 14px; }
-.tabela-grupo tbody th { font-family: var(--serifa); font-weight: 400; font-size: 18px; }
-.tabela-grupo td { font-family: var(--mono); }
-.tabela-grupo td.frase { font-family: var(--serifa); font-style: italic; font-size: 16px; max-width: 26em; }
-.linha-voce th, .linha-voce td { background: rgba(228,199,102,.35); }
-.linha-voce th { padding-left: 10px; }
 
 .rev-pergunta {
   min-height: 100vh; min-height: 100dvh;
@@ -355,6 +345,12 @@ a { color: inherit; text-underline-offset: 3px; }
 .fonte-item { padding: 22px 0; border-top: 1px solid rgba(29,26,23,.25); }
 .fonte-item > p:first-child { font-family: var(--serifa); font-size: 20px; line-height: 1.35; margin: 0 0 10px; }
 .fonte-nota > p { font-family: var(--sans) !important; font-size: 15px !important; color: var(--tinta-suave); margin: 0 0 8px; }
+.fontes-raras { padding: 22px 0; border-top: 1px solid rgba(29,26,23,.25); }
+.fontes-raras h3 { font-size: 26px; margin-bottom: 14px; }
+.lista-creditos { margin: 0; padding: 0 0 0 1.3em; }
+.lista-creditos li { margin-bottom: 16px; }
+.lista-creditos li p:first-child { font-family: var(--serifa); font-size: 17px; line-height: 1.35; margin: 0 0 4px; }
+.lista-creditos .credito { color: var(--tinta-suave); font-size: 14px; margin: 0; overflow-wrap: anywhere; }
 .tela-fontes .rev-botoes { justify-content: flex-start; margin-top: 32px; }
 
 /* ---------- telas menores ---------- */

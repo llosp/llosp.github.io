@@ -5,15 +5,14 @@
     id     identificador único
     texto  1 ou 2 frases
     base   id da ideia-base (A a E) ou null nas raras
-    rara   true nas ideias escritas à mão pelo grupo
+    rara   true nas ideias raras (projetos reais de pessoas da área)
     pai    id do card que originou este (usado pelo Ramificar) ou null
+
+  As raras têm também area, autor, obra, ano e fonte.
+  Esses campos só aparecem na revelação e na tela de fontes, nunca durante o jogo.
 
   As variações de uma base mudam palavras, formato, tom e canal,
   mas mantêm a mesma ideia central. Isso é o que a revelação mostra.
-
-  ATENÇÃO GRUPO: as ideias RARA_1 a RARA_6 são placeholders.
-  Substituam o texto entre colchetes por ideias escritas por vocês,
-  sem IA, e apaguem os colchetes e o rótulo RARA_n.
 */
 
 var BASES = {
@@ -95,11 +94,29 @@ var IDEIAS = [
   { id: "e11", base: "E", rara: false, pai: "e04", texto: "Bordados com frases sobre trabalho e sentido, vendidos para financiar bolsas." },
   { id: "e12", base: "E", rara: false, pai: "e04", texto: "Uma conta que reposta, todo dia, um projeto de design que mudou a vida de alguém." },
 
-  /* RARAS. PLACEHOLDERS: o grupo tem que substituir por ideias escritas à mão. */
-  { id: "r1", base: null, rara: true, pai: null, texto: "[RARA_1: Não convencer ninguém. Juntar estudantes para escrever as condições mínimas de trabalho que aceitariam e publicar isso como um contrato aberto.]" },
-  { id: "r2", base: null, rara: true, pai: null, texto: "[RARA_2: Entrevistar avós sobre o trabalho que eles tinham certeza de que ia acabar, e sobre o que aconteceu de verdade.]" },
-  { id: "r3", base: null, rara: true, pai: null, texto: "[RARA_3: Uma semana em que o curso para e os estudantes recebem para descansar. O argumento é o tempo livre, não o emprego.]" },
-  { id: "r4", base: null, rara: true, pai: null, texto: "[RARA_4: Retratar quem mantém a universidade funcionando à noite: limpeza, segurança, manutenção. O futuro do trabalho já está trabalhando.]" },
-  { id: "r5", base: null, rara: true, pai: null, texto: "[RARA_5: Proibir a palavra futuro. A campanha só fala de salário, aluguel e passagem de hoje.]" },
-  { id: "r6", base: null, rara: true, pai: null, texto: "[RARA_6: Uma cooperativa de estudantes que aceita encomendas pequenas do bairro. A peça da campanha é a primeira nota fiscal.]" }
+  /* RARAS: projetos reais de pessoas de jogos, design gráfico e UX, traduzidos e creditados. */
+  { id: "r1", base: null, rara: true, pai: null,
+    texto: "Um jogo em que você é uma IA programada para fazer clipes de papel. Só isso. O jogador vai otimizando até perceber o que a meta significa.",
+    area: "Jogos", autor: "Frank Lantz", obra: "Universal Paperclips", ano: "2017",
+    fonte: "https://en.wikipedia.org/wiki/Universal_Paperclips" },
+  { id: "r2", base: null, rara: true, pai: null,
+    texto: "Um jogo curto em que você acorda, se veste e vai para o escritório, todo dia igual, até descobrir como sair da rotina.",
+    area: "Jogos", autor: "Paolo Pedercini (Molleindustria)", obra: "Every Day the Same Dream", ano: "2009",
+    fonte: "https://en.wikipedia.org/wiki/Every_Day_the_Same_Dream" },
+  { id: "r3", base: null, rara: true, pai: null,
+    texto: "Um manifesto assinado por designers recusando gastar o talento vendendo qualquer coisa, e pedindo que ele vá para o que realmente importa.",
+    area: "Design gráfico", autor: "Ken Garland e 21 colegas", obra: "First Things First", ano: "1964",
+    fonte: "https://eyemagazine.com/feature/article/there-is-such-a-thing-as-society" },
+  { id: "r4", base: null, rara: true, pai: null,
+    texto: "Fechar o estúdio por um ano inteiro a cada sete anos de trabalho, sem clientes, só para experimentar o que nunca cabe na rotina.",
+    area: "Design gráfico", autor: "Stefan Sagmeister", obra: "The power of time off", ano: "desde 2000",
+    fonte: "https://www.ted.com/talks/stefan_sagmeister_the_power_of_time_off" },
+  { id: "r5", base: null, rara: true, pai: null,
+    texto: "Mapear os pintores ribeirinhos que desenham à mão as letras dos barcos da Amazônia, para que esse jeito de escrever não desapareça.",
+    area: "Design gráfico", autor: "Fernanda Martins", obra: "Letras que Flutuam", ano: "desde 2004",
+    fonte: "https://diariodopara.com.br/cotidiano/letras-de-barcos-da-amazonia-viram-patrimonio-cultural-do-para-e-preservam-tradicao-centenaria/" },
+  { id: "r6", base: null, rara: true, pai: null,
+    texto: "Dar nome e expor publicamente as interfaces feitas de propósito para enganar quem usa, até elas virarem assunto de lei.",
+    area: "UX", autor: "Harry Brignull", obra: "Dark Patterns (hoje Deceptive Patterns)", ano: "2010",
+    fonte: "https://www.deceptive.design/about-us/dr-harry-brignull" }
 ];

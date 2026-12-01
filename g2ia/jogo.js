@@ -19,27 +19,16 @@
   IDEIAS.forEach(function (c) { POR_ID[c.id] = c; });
   var IDS_BASES = Object.keys(BASES);
 
-  /* Estilos da superfície: é a variedade que esconde a repetição. */
-  var FONTES = [
-    { f: 'Georgia, "Times New Roman", serif', w: 400 },
-    { f: '"Courier New", Courier, monospace', w: 400 },
-    { f: '"Helvetica Neue", Helvetica, Arial, sans-serif', w: 500 },
-    { f: '"Trebuchet MS", "Segoe UI", sans-serif', w: 400 },
-    { f: '"Arial Black", "Helvetica Neue", Arial, sans-serif', w: 900 },
-    { f: 'Palatino, "Palatino Linotype", "Book Antiqua", serif', w: 400, i: true },
-    { f: '"Gill Sans", "Gill Sans MT", Calibri, sans-serif', w: 400 },
-    { f: '"American Typewriter", "Courier New", monospace', w: 400 },
-    { f: 'Verdana, Geneva, sans-serif', w: 400 },
-    { f: 'Didot, "Bodoni 72", "Bodoni MT", Georgia, serif', w: 400, i: true },
-    { f: 'Impact, "Arial Narrow Bold", sans-serif', w: 400, u: true }
-  ];
+  /* Estilos da superfície: a variedade de cor, papel e forma esconde a repetição.
+     A fonte é a mesma em todos os cards, para a mesa não cansar a leitura. */
+  var FONTE_CARD = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
   var PAPEIS = [
     ["#fffdf6", "#221d18"], ["#f6e27a", "#2a2200"], ["#f4c4c0", "#3a1518"],
     ["#c3e2cf", "#13301f"], ["#c8dbef", "#14263b"], ["#d9c4a1", "#2d2213"],
     ["#1f1c19", "#f3efe6"], ["#c23a1c", "#fff6ee"], ["#ffffff", "#1d3fbb"],
     ["#eae7df", "#3b3630"], ["#ff8a3d", "#2a1000"], ["#2f4a3a", "#eef5e9"]
   ];
-  var BORDAS = ["none", "none", "1px solid rgba(0,0,0,.25)", "2px dashed currentColor", "3px solid currentColor", "none"];
+  var BORDAS = ["none", "none", "none", "1px solid rgba(0,0,0,.18)"];
 
   function aleatorio(n) { return Math.floor(Math.random() * n); }
   function sortear(lista) { return lista.length ? lista[aleatorio(lista.length)] : null; }
@@ -51,12 +40,11 @@
   function plural(n, um, varios) { return n + " " + (n === 1 ? um : varios); }
 
   function estiloAleatorio() {
-    var fonte = sortear(FONTES);
     var papel = sortear(PAPEIS);
     return {
-      fonte: fonte.f, peso: fonte.w, italico: !!fonte.i, caixa: !!fonte.u,
+      fonte: FONTE_CARD, peso: 400, italico: false, caixa: false,
       bg: papel[0], fg: papel[1],
-      tam: (14 + aleatorio(9)) + "px",
+      tam: (15 + aleatorio(3)) + "px",
       rot: ((Math.random() * 5) - 2.5).toFixed(2) + "deg",
       borda: sortear(BORDAS),
       raio: sortear(["0", "2px", "10px", "18px 2px", "0 22px 0 0"]),
